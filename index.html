@@ -934,16 +934,46 @@
 <script src="pages/outing_2017_data.js"></script>
 <script src="pages/one_day_tour_2018_data.js"></script>
 <script>
-  function showSection(id) {
-    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-    document.querySelectorAll('.nav-links a').forEach(l => {
-      if (l.getAttribute('onclick') && l.getAttribute('onclick').includes(id)) l.classList.add('active');
-    });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.getElementById('navLinks').classList.remove('open');
+
+function showSection(id, updateUrl = true) {
+
+  const section = document.getElementById(id);
+  if (!section) return;
+
+  // Show selected section
+  document.querySelectorAll('section').forEach(s =>
+    s.classList.remove('active')
+  );
+  section.classList.add('active');
+
+  // Update active navigation link
+  document.querySelectorAll('.nav-links a').forEach(a =>
+    a.classList.remove('active')
+  );
+
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    if (a.getAttribute('onclick') &&
+        a.getAttribute('onclick').includes(id)) {
+      a.classList.add('active');
+    }
+  });
+
+  // Update browser URL
+  if (updateUrl) {
+    history.pushState(null, '', '#' + id);
   }
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Close mobile navigation
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+  window.addEventListener('popstate', function () {
+  const id = window.location.hash.substring(1) || 'home';
+  showSection(id, false);
+});
 
   function toggleMenu() {
     document.getElementById('navLinks').classList.toggle('open');
@@ -1129,24 +1159,53 @@
     loadConstitution(lang);
   }
 
-  // Load all section pages in parallel, then load our-story content
-  const sections = ['home', 'about', 'events', 'initiatives', 'recipes', 'gallery', 'membership', 'constitution'];
-  Promise.all(
-    sections.map(id =>
-      fetch(`pages/${id}.html`)
-        .then(r => r.text())
-        .then(html => { document.getElementById(id).innerHTML = html; })
-    )
-  ).then(() => {
-    renderDynamicGallerySets();
-    fetch('docs/our-story.txt')
-      .then(r => r.text())
-      .then(text => {
-        const el = document.getElementById('story-content');
-        if (el) el.innerHTML = text.trim().split(/\n\n+/).map(p => `<p>${p.trim()}</p>`).join('');
-      });
-    loadConstitution('de');
-  });
+
+
+// Load all section pages in parallel, then load our-story content
+const sections = ['home', 'about', 'events', 'initiatives', 'recipes', 'gallery', 'membership', 'constitution'];
+
+Promise.all(
+  sections.map(id =>
+    fetch(`pages/${id}.html`)
+      .then(r => {
+        if (!r.ok) throw new Error(`Failed to load ${id}`);
+        return r.text();
+      })
+      .then(html => {
+        document.getElementById(id).innerHTML = html;
+      })
+  )
+).then(() => {
+
+  // Open the page specified in the URL, or Home by default
+  const page = window.location.hash.substring(1);
+  const validPages = ['home', 'about', 'events', 'initiatives', 'recipes', 'gallery', 'membership', 'constitution'];
+
+  const initialPage = validPages.includes(page) ? page : 'home';
+
+  // Do not create another browser history entry during initial loading
+  showSection(initialPage, false);
+
+  // Load existing dynamic content
+  renderDynamicGallerySets();
+
+  fetch('docs/our-story.txt')
+    .then(r => r.text())
+    .then(text => {
+      const el = document.getElementById('story-content');
+      if (el) {
+        el.innerHTML = text.trim().split(/\n\n+/)
+          .map(p => `<p>${p.trim()}</p>`).join('');
+      }
+    });
+
+  loadConstitution('de');
+
+}).catch(error => {
+  console.error('Error loading website sections:', error);
+});
+
+
   window.addEventListener('load', () => {
   const page = window.location.hash.replace('#', '');
 
