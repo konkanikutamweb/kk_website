@@ -868,7 +868,7 @@
 <a href="#events" onclick="showSection('events'); return false;">Events</a>
 <a href="#initiatives" onclick="showSection('initiatives'); return false;">Initiatives</a>
 <a href="#gallery" onclick="showSection('gallery'); return false;">Gallery</a>
-<a href="#membership" onclick="showSection('membership'); return false;" class="nav-join">Join Us</a>
+<a href="#join" onclick="showSection('membership'); return false;">Join Us</a>
     <!-- <a href="#" onclick="showSection('constitution')">Constitution</a> -->
   </div>
   <div class="hamburger" onclick="toggleMenu()">
@@ -908,7 +908,7 @@
     <a href="#events" onclick="showSection('events'); return false;">Events</a>
     <a href="#initiatives" onclick="showSection('initiatives'); return false;">Initiatives</a>
     <a href="#gallery" onclick="showSection('gallery'); return false;">Gallery</a>
-    <a href="#membership" onclick="showSection('membership'); return false;">Membership</a>
+    <a href="#join" onclick="showSection('membership'); return false;">Join Us</a>
     <a href="#constitution" onclick="showSection('constitution'); return false;">Constitution</a>
   </div>
   <div class="footer-social">
@@ -970,9 +970,10 @@ function showSection(id, updateUrl = true) {
   document.getElementById('navLinks').classList.remove('open');
 }
 
-  window.addEventListener('popstate', function () {
-  const id = window.location.hash.substring(1) || 'home';
-  showSection(id, false);
+window.addEventListener('popstate', function () {
+  const page = window.location.hash.substring(1);
+  const target = page === 'join' ? 'membership' : page;
+  showSection(target || 'home', false);
 });
 
   function toggleMenu() {
@@ -1181,7 +1182,8 @@ Promise.all(
   const page = window.location.hash.substring(1);
   const validPages = ['home', 'about', 'events', 'initiatives', 'recipes', 'gallery', 'membership', 'constitution'];
 
-  const initialPage = validPages.includes(page) ? page : 'home';
+  const initialPage = page === 'join' ? 'membership' :
+                    validPages.includes(page) ? page : 'home';
 
   // Do not create another browser history entry during initial loading
   showSection(initialPage, false);
