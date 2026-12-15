@@ -959,9 +959,10 @@ function showSection(id, updateUrl = true) {
   });
 
   // Update browser URL
-  if (updateUrl) {
-    history.pushState(null, '', '#' + id);
-  }
+if (updateUrl) {
+  const urlPage = id === 'membership' ? 'join' : id;
+  history.pushState(null, '', '#' + urlPage);
+}
 
   // Scroll to top
   window.scrollTo({ top: 0, behavior: 'smooth' });
