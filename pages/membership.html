@@ -1,46 +1,105 @@
 
-<!-- Membership Hero -->
-<div class="membership-hero">
-  <h2>Join <em>Konkani Kutam</em></h2>
-  <p>Become part of Germany's most vibrant Mangalorean Catholic community. Your family is here, all you have to do is reach out.</p>
-</div>
+<style>
+  /* Membership card */
+  .membership-card {
+    max-width: 760px;
+    margin: 2rem auto 3rem;
+    padding: 2.5rem;
+    border-radius: 18px;
+    background: linear-gradient(
+      135deg,
+      #F8E8D8 0%,
+      #F2D5C4 50%,
+      #E8DDEB 100%
+    );
+    color: #493344;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  }
 
-<!-- Membership Benefits -->
-<div class="membership-benefits">
-  <div class="container">
-    <h2>Benefits of Membership</h2>
-    <p>Become a member of Konkani Kutam and be part of our growing community.</p>
+  /* Keep the original hero font and appearance */
+  .membership-card .membership-hero {
+    background: transparent;
+  }
 
-    <ul>
-      <li>Access to all community events</li>
-      <li>Voting rights at AGM</li>
-      <li>Priority event registration</li>
-      <li>Initiatives & workshops</li>
-      <li>Newcomer support network</li>
-      <li>Cultural programme participation</li>
-    </ul>
+  .membership-card .membership-benefits {
+    background: transparent;
+  }
 
-    <!-- Membership Registration Button -->
-    <div style="text-align:center; margin:30px auto; padding:15px;">
-      <a href="https://amchekonkanikutam.fillout.com/membership2027"
-         target="_blank"
-         rel="noopener"
-         style="display:inline-block;
-                background:#e67e22;
-                color:#ffffff;
-                padding:16px 35px;
-                border-radius:8px;
-                font-size:18px;
-                font-weight:bold;
-                text-decoration:none;">
-        🌺 Become a Member
-      </a>
+  .membership-card .membership-benefits ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
 
-      <p style="margin-top:12px; font-size:14px; color:var(--muted);">
-        Click above to complete your membership registration.
-      </p>
+  .membership-card .membership-benefits li {
+    line-height: 1.6;
+  }
+
+  .membership-card .membership-button {
+    display: inline-block;
+    background: #8C5264;
+    color: #ffffff;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  @media (max-width: 600px) {
+    .membership-card {
+      padding: 1.5rem;
+      margin: 1.5rem 1rem;
+    }
+
+    .membership-card .membership-benefits ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<!-- Membership Card -->
+<div class="membership-card">
+
+  <!-- Membership Hero -->
+  <div class="membership-hero">
+    <h2>Join <em>Konkani Kutam</em></h2>
+    <p>Become part of Germany's most vibrant Mangalorean Catholic community. Your family is here, all you have to do is reach out.</p>
+  </div>
+
+  <!-- Membership Benefits -->
+  <div class="membership-benefits">
+    <div class="container">
+      <h2>Benefits of Membership</h2>
+      <p>Become a member of Konkani Kutam and be part of our growing community.</p>
+
+      <ul>
+        <li>Access to all community events</li>
+        <li>Voting rights at AGM</li>
+        <li>Priority event registration</li>
+        <li>Initiatives &amp; workshops</li>
+        <li>Newcomer support network</li>
+        <li>Cultural programme participation</li>
+      </ul>
+
+      <!-- Membership Registration Button -->
+      <div style="text-align:center; margin:30px auto; padding:15px;">
+        <a class="membership-button"
+           href="https://amchekonkanikutam.fillout.com/membership2027"
+           target="_blank"
+           rel="noopener">
+          🌺 Become a Member
+        </a>
+
+        <p style="margin-top:12px; font-size:14px; color:var(--muted);">
+          Click above to complete your membership registration.
+        </p>
+      </div>
     </div>
   </div>
+
 </div>
 
 <!-- WhatsApp -->
