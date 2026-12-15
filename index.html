@@ -1179,7 +1179,7 @@ const sections = ['home', 'about', 'events', 'initiatives', 'recipes', 'gallery'
 
 Promise.all(
   sections.map(id =>
-    fetch(`pages/${id}.html`)
+    fetch(`pages/${id}.html?v=20261215`, { cache: 'no-store' })
       .then(r => {
         if (!r.ok) throw new Error(`Failed to load ${id}`);
         return r.text();
