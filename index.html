@@ -1177,6 +1177,20 @@ window.addEventListener('popstate', function () {
   // Events List
 const SITE_CONFIG = {
 
+  
+  SPOTLIGHT_BUTTONS: [
+    {
+      visible: false,
+      text: "🎟️ Nashibhasho Khel Tickets",
+      url: "https://amchekonkanikutam.fillout.com/nashibhasokhel2026"
+    },
+    {
+      visible: true,
+      text: "📝 Register for the Event",
+      url: "https://amchekonkanikutam.fillout.com/christmas2026"
+    }
+  ],
+
   EVENTS: [
 
     {
@@ -1237,18 +1251,6 @@ const SITE_CONFIG = {
       badge: "Next Event",
       badgeClass: "badge-highlight",
 
-      registrationButtons: [
-        {
-          visible: false,
-          text: "🎟️ Nashibhasho Khel Tickets",
-          url: "https://amchekonkanikutam.fillout.com/nashibhasokhel2026"
-        },
-        {
-          visible: true,
-          text: "📝 Register for Christmas Event",
-          url: "https://amchekonkanikutam.fillout.com/christmas2026"
-        }
-      ]
     }
 
   ]
@@ -1361,8 +1363,8 @@ const SITE_CONFIG = {
 
 
   // Registration buttons
-  const buttons = (nextEvent.registrationButtons || [])
-    .filter(button => button.visible && button.url);
+const buttons = (SITE_CONFIG.SPOTLIGHT_BUTTONS || [])
+  .filter(button => button.visible && button.url);
 
   if (buttons.length) {
 
