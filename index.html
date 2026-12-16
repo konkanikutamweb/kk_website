@@ -596,6 +596,8 @@
   }
 }
 
+  
+
 
   .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto 3rem; }
   .plan {
@@ -1172,7 +1174,250 @@ window.addEventListener('popstate', function () {
     loadConstitution(lang);
   }
 
+  // Events List
+const SITE_CONFIG = {
 
+  EVENTS: [
+
+    {
+      date: "2027-02-14",
+      title: "Annual General Meeting (AGM)",
+      description: "Our yearly members' meeting where we review the year's activities, present accounts, discuss proposals, and elect the committee. Every member has a voice. Followed by an informal networking dinner.",
+      location: "Frankfurt",
+      time: "5:00 PM",
+      audience: "Members Only",
+      badge: "Members",
+      badgeClass: "badge-annual",
+      registrationButtons: []
+    },
+
+    {
+      date: "2026-04-05",
+      title: "Easter Gathering",
+      description: "A spiritual and joyful celebration of the Resurrection. We come together for a shared Easter brunch, Easter egg hunt for children, and a community prayer service. A reminder that faith and fellowship go hand in hand.",
+      location: "Munich",
+      time: "11:00 AM",
+      audience: "Family & Kids",
+      badge: "Annual",
+      badgeClass: "badge-annual",
+      registrationButtons: []
+    },
+
+    {
+      date: "2026-07-11",
+      title: "Summer Fest",
+      description: "Our beloved outdoor summer gathering — a picnic-style festival with sports, barbecue, Konkani games, music, and fun for the whole family. A beautiful long German summer day spent with your community in the open air.",
+      location: "Frankfurt",
+      time: "12:00 PM",
+      audience: "Sports & Games",
+      badge: "Annual",
+      badgeClass: "badge-annual",
+      registrationButtons: []
+    },
+
+    {
+      date: "2026-09-12",
+      title: "Monthi Fest — Feast of Our Lady of the Nativity",
+      description: "Our biggest event of the year. Holy Mass, traditional Monthi Fest feast, cultural programme, Konkani songs and skits, first-harvest blessing, and the famous Konkani potluck spread. The one event no Mangalorean in Germany should miss.",
+      location: "Frankfurt",
+      time: "10:00 AM onwards",
+      audience: "Cultural Programme",
+      badge: "Flagship",
+      badgeClass: "badge-highlight",
+      registrationButtons: []
+    },
+
+    {
+      date: "2026-12-12",
+      title: "Christmas Celebration",
+      description: "A joyful Konkani Christmas evening with carols in Konkani, the Nativity play, secret Santa, children's choir, and a festive dinner together. Because Christmas is better when you celebrate it with family — and Konkani Kutam is your German family.",
+      location: "Frankfurt",
+      time: "3:00 PM onwards",
+      audience: "Family Event",
+      badge: "Next Event",
+      badgeClass: "badge-highlight",
+
+      registrationButtons: [
+        {
+          visible: false,
+          text: "🎟️ Nashibhasho Khel Tickets",
+          url: "https://amchekonkanikutam.fillout.com/nashibhasokhel2026"
+        },
+        {
+          visible: true,
+          text: "📝 Register for Christmas Event",
+          url: "https://amchekonkanikutam.fillout.com/christmas2026"
+        }
+      ]
+    }
+
+  ]
+
+};
+
+  function renderEvents() {
+
+  const eventsList = document.getElementById('eventsList');
+  const spotlight = document.getElementById('eventSpotlight');
+
+  if (!eventsList || !spotlight) return;
+
+  const events = [...SITE_CONFIG.EVENTS].map(event => {
+
+    const [year, month, day] = event.date.split('-').map(Number);
+
+    return {
+      ...event,
+      eventDate: new Date(year, month - 1, day)
+    };
+
+  }).sort((a, b) => a.eventDate - b.eventDate);
+
+
+  // Today's date at midnight
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+
+  // Render complete Events List
+  eventsList.innerHTML = events.map(event => {
+
+    const month = event.eventDate.toLocaleString('en-US', {
+      month: 'short'
+    });
+
+    const day = event.eventDate.getDate();
+    const year = event.eventDate.getFullYear();
+
+    return `
+      <div class="event-card">
+
+        <div class="event-date">
+          <div class="month">${month}</div>
+          <div class="day">${day}</div>
+          <div class="year">${year}</div>
+        </div>
+
+        <div class="event-info">
+          <h3>${escapeEventHTML(event.title)}</h3>
+          <p>${escapeEventHTML(event.description)}</p>
+
+          <div class="event-meta">
+            <span>📍 ${escapeEventHTML(event.location)}</span>
+            <span>🕕 ${escapeEventHTML(event.time)}</span>
+            <span>🎉 ${escapeEventHTML(event.audience)}</span>
+          </div>
+        </div>
+
+        <span class="event-badge ${escapeEventHTML(event.badgeClass)}">
+          ${escapeEventHTML(event.badge)}
+        </span>
+
+      </div>
+    `;
+
+  }).join('');
+
+
+  // Find nearest upcoming event
+  const nextEvent = events.find(event => event.eventDate >= today);
+
+
+  // No future event: hide spotlight
+  if (!nextEvent) {
+    spotlight.style.display = 'none';
+    spotlight.innerHTML = '';
+    return;
+  }
+
+
+  // Display upcoming event
+  spotlight.style.display = '';
+
+  const formattedDate = nextEvent.eventDate.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+
+  const heading = document.createElement('h3');
+  const emphasis = document.createElement('em');
+
+  emphasis.textContent = nextEvent.title;
+  heading.appendChild(emphasis);
+  heading.append(' — Our Next Big Event');
+
+  const description = document.createElement('p');
+  description.textContent = nextEvent.description;
+
+  const highlight = document.createElement('span');
+  highlight.className = 'highlight-line';
+
+  highlight.textContent =
+    `📅 ${formattedDate} · ${nextEvent.location} · ${nextEvent.time} · ${nextEvent.audience}`;
+
+
+  spotlight.replaceChildren(heading, description, highlight);
+
+
+  // Registration buttons
+  const buttons = (nextEvent.registrationButtons || [])
+    .filter(button => button.visible && button.url);
+
+  if (buttons.length) {
+
+    const buttonContainer = document.createElement('div');
+
+    buttonContainer.style.cssText = `
+      margin-top:20px;
+      display:flex;
+      justify-content:space-evenly;
+      align-items:center;
+      gap:15px;
+      flex-wrap:wrap;
+    `;
+
+    buttons.forEach(button => {
+
+      const link = document.createElement('a');
+
+      link.href = button.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = button.text;
+
+      link.style.cssText = `
+        background:#E8B820;
+        color:#091650;
+        padding:12px 25px;
+        border-radius:25px;
+        text-decoration:none;
+        font-weight:bold;
+        display:inline-block;
+      `;
+
+      buttonContainer.appendChild(link);
+
+    });
+
+    spotlight.appendChild(buttonContainer);
+  }
+
+}
+
+
+// Escape event text before inserting it into HTML
+function escapeEventHTML(value) {
+
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+
+}
 
 // Load all section pages in parallel, then load our-story content
 const sections = ['home', 'about', 'events', 'initiatives', 'recipes', 'gallery', 'membership', 'constitution'];
@@ -1199,6 +1444,8 @@ Promise.all(
 
   // Do not create another browser history entry during initial loading
   showSection(initialPage, false);
+
+  renderEvents();
 
   // Load existing dynamic content
   renderDynamicGallerySets();
