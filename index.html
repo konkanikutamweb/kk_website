@@ -1178,23 +1178,11 @@ window.addEventListener('popstate', function () {
 const SITE_CONFIG = {
 
   
-  SPOTLIGHT_BUTTONS: [
-    {
-      visible: false,
-      text: "🎟️ Nashibhasho Khel Tickets",
-      url: "https://amchekonkanikutam.fillout.com/nashibhasokhel2026"
-    },
-    {
-      visible: true,
-      text: "📝 Register for the Event",
-      url: "https://amchekonkanikutam.fillout.com/christmas2026"
-    }
-  ],
 
   EVENTS: [
 
     {
-      date: "2026-02-14",
+      date: "2027-02-14",
       title: "Annual General Meeting (AGM)",
       description: "Our yearly members' meeting where we review the year's activities, present accounts, discuss proposals, and elect the committee. Every member has a voice. Followed by an informal networking dinner.",
       location: "Frankfurt",
@@ -1202,7 +1190,18 @@ const SITE_CONFIG = {
       audience: "Members Only",
       badge: "Members",
       badgeClass: "badge-annual",
-      registrationButtons: []
+      spotlightButtons: [
+      {
+        visible: true,
+        text: "📝 Register for AGM",
+        url: "YOUR_AGM_REGISTRATION_URL"
+      },
+      {
+        visible: false,
+        text: "🎟️ Buy Tickets",
+        url: "YOUR_TICKET_URL"
+      }
+    ]
     },
 
     {
@@ -1214,7 +1213,18 @@ const SITE_CONFIG = {
       audience: "Family & Kids",
       badge: "Annual",
       badgeClass: "badge-annual",
-      registrationButtons: []
+          spotlightButtons: [
+      {
+        visible: false,
+        text: "📝 Register for AGM",
+        url: "YOUR_AGM_REGISTRATION_URL"
+      },
+      {
+        visible: false,
+        text: "🎟️ Buy Tickets",
+        url: "YOUR_TICKET_URL"
+      }
+    ]
     },
 
     {
@@ -1226,7 +1236,18 @@ const SITE_CONFIG = {
       audience: "Sports & Games",
       badge: "Annual",
       badgeClass: "badge-annual",
-      registrationButtons: []
+          spotlightButtons: [
+      {
+        visible: false,
+        text: "📝 Register for AGM",
+        url: "YOUR_AGM_REGISTRATION_URL"
+      },
+      {
+        visible: false,
+        text: "🎟️ Buy Tickets",
+        url: "YOUR_TICKET_URL"
+      }
+    ]
     },
 
     {
@@ -1238,7 +1259,18 @@ const SITE_CONFIG = {
       audience: "Cultural Programme",
       badge: "Flagship",
       badgeClass: "badge-highlight",
-      registrationButtons: []
+          spotlightButtons: [
+      {
+        visible: false,
+        text: "📝 Register for AGM",
+        url: "YOUR_AGM_REGISTRATION_URL"
+      },
+      {
+        visible: false,
+        text: "🎟️ Buy Tickets",
+        url: "YOUR_TICKET_URL"
+      }
+    ]
     },
 
     {
@@ -1250,6 +1282,18 @@ const SITE_CONFIG = {
       audience: "Family Event",
       badge: "Next Event",
       badgeClass: "badge-highlight",
+                spotlightButtons: [
+      {
+        visible: false,
+        text: "📝 Register for AGM",
+        url: "YOUR_AGM_REGISTRATION_URL"
+      },
+      {
+        visible: false,
+        text: "🎟️ Buy Tickets",
+        url: "YOUR_TICKET_URL"
+      }
+    ]
 
     }
 
@@ -1362,48 +1406,49 @@ const SITE_CONFIG = {
   spotlight.replaceChildren(heading, description, highlight);
 
 
-  // Registration buttons
-const buttons = (SITE_CONFIG.SPOTLIGHT_BUTTONS || [])
+
+// Registration buttons for the current spotlight event only
+const buttons = (nextEvent.spotlightButtons || [])
   .filter(button => button.visible && button.url);
 
-  if (buttons.length) {
+if (buttons.length) {
 
-    const buttonContainer = document.createElement('div');
+  const buttonContainer = document.createElement('div');
 
-    buttonContainer.style.cssText = `
-      margin-top:20px;
-      display:flex;
-      justify-content:space-evenly;
-      align-items:center;
-      gap:15px;
-      flex-wrap:wrap;
+  buttonContainer.style.cssText = `
+    margin-top:20px;
+    display:flex;
+    justify-content:space-evenly;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+  `;
+
+  buttons.forEach(button => {
+
+    const link = document.createElement('a');
+
+    link.href = button.url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = button.text;
+
+    link.style.cssText = `
+      background:#E8B820;
+      color:#091650;
+      padding:12px 25px;
+      border-radius:25px;
+      text-decoration:none;
+      font-weight:bold;
+      display:inline-block;
     `;
 
-    buttons.forEach(button => {
+    buttonContainer.appendChild(link);
 
-      const link = document.createElement('a');
+  });
 
-      link.href = button.url;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.textContent = button.text;
-
-      link.style.cssText = `
-        background:#E8B820;
-        color:#091650;
-        padding:12px 25px;
-        border-radius:25px;
-        text-decoration:none;
-        font-weight:bold;
-        display:inline-block;
-      `;
-
-      buttonContainer.appendChild(link);
-
-    });
-
-    spotlight.appendChild(buttonContainer);
-  }
+  spotlight.appendChild(buttonContainer);
+}
 
 }
 
