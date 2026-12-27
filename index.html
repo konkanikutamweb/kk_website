@@ -55,6 +55,28 @@
   line-height: 1.6;
 }
 
+  .christmas-drive-link {
+    display: none;
+    text-align: center;
+    margin: 25px auto;
+}
+
+.christmas-drive-link a {
+    display: inline-block;
+    padding: 13px 28px;
+    background: #E8B820;
+    color: #091650;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.christmas-drive-link a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
   .nav-logo {
     display: flex; align-items: center; gap: 0.75rem;
     text-decoration: none;
@@ -1088,6 +1110,8 @@ window.addEventListener('popstate', function () {
   function filterGallery(category, btn) {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
+    const driveLink = document.getElementById('christmas2026DriveLink');
+if (driveLink) driveLink.style.display = 'none';
 
     const yearFilters = document.getElementById('monthiYearFilters');
     const staticGrid  = document.getElementById('galleryGrid');
@@ -1145,7 +1169,16 @@ window.addEventListener('popstate', function () {
   }
 
   function filterSummerFestSub(sub, btn) { filterSubcategory('summerFestSubFilters', 'summer-fest', sub, btn); }
-  function filterChristmasSub(sub, btn) { filterSubcategory('christmasSubFilters', 'christmas', sub, btn); }
+  function filterChristmasSub(sub, btn) {
+    filterSubcategory('christmasSubFilters', 'christmas', sub, btn);
+
+    const driveLink = document.getElementById('christmas2026DriveLink');
+
+    if (driveLink) {
+        driveLink.style.display =
+            (sub === 'christmas-2026') ? 'block' : 'none';
+    }
+}
   function filterEasterSub(sub, btn) { filterSubcategory('easterSubFilters', 'easter', sub, btn); }
   function filterOtherEventsSub(sub, btn) { filterSubcategory('otherEventsSubFilters', 'other-events', sub, btn); }
 
