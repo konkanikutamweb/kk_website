@@ -45,18 +45,22 @@
 
 
 <!-- Christmas sub-filter — only visible when Christmas is selected -->
-<div class="gallery-sub-filters" id="christmasSubFilters">
-  <button class="sub-btn active" data-sub="all" onclick="filterChristmasSub('all', this)">All</button>
-  <button class="sub-btn" data-sub="christmas-2025" onclick="filterChristmasSub('christmas-2025', this)">Christmas 2025</button>
 
-  <!-- Christmas 2026 - Google Drive Album -->
-  <a class="sub-btn"
-     href="https://drive.google.com/drive/folders/188efiqsgIyxdTIh-cC99juKpTWLShEqh"
-     target="_blank"
-     rel="noopener noreferrer">
-    Christmas 2026
-  </a>
+<!-- Christmas sub-filter -->
+<div class="gallery-sub-filters" id="christmasSubFilters">
+  <button class="sub-btn active"
+          data-sub="all"
+          onclick="filterChristmasSub('all', this)">All</button>
+
+  <button class="sub-btn"
+          data-sub="christmas-2025"
+          onclick="filterChristmasSub('christmas-2025', this)">Christmas 2025</button>
+
+  <button class="sub-btn"
+          data-sub="christmas-2026"
+          onclick="filterChristmasSub('christmas-2026', this)">Christmas 2026</button>
 </div>
+
 
 
   <!-- Easter sub-filter — only visible when Easter is selected -->
@@ -95,7 +99,7 @@
         <span>July 2025</span>
       </div>
     </div>
-    <div class="gallery-item" data-category="christmas" onclick="openLightbox('Images/2025_christmas.jpg', 'Christmas Celebration 2025', 'December 2025')">
+    <div class="gallery-item" data-category="christmas" data-subcategory="christmas-2025" onclick="openLightbox('Images/2025_christmas.jpg', 'Christmas Celebration 2025', 'December 2025')">
       <img src="Images/2025_christmas.jpg" alt="Christmas 2025" loading="lazy">
       <div class="gallery-caption">
         <h4>Christmas Celebration 2025</h4>
@@ -129,7 +133,7 @@
 
 <!-- Additional Christmas 2026 thumbnails -->
 <div class="gallery-item" data-category="christmas"
-     data-sub="christmas-2026"
+     data-subcategory="christmas-2026"
      onclick="openLightbox('Images/christmas_2026_2.jpg', 'Christmas Celebration 2026', 'December 2026')">
   <img src="Images/christmas_2026_2.jpg"
        alt="Christmas Celebration 2026"
@@ -141,7 +145,7 @@
 </div>
 
 <div class="gallery-item" data-category="christmas"
-     data-sub="christmas-2026"
+    data-subcategory="christmas-2026"
      onclick="openLightbox('Images/christmas_2026_3.jpg', 'Christmas Celebration 2026', 'December 2026')">
   <img src="Images/christmas_2026_3.jpg"
        alt="Christmas Celebration 2026"
