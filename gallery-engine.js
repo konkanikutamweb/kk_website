@@ -43,13 +43,21 @@ document.addEventListener("DOMContentLoaded", function () {
       events.map(event => event.year)
     )].sort((a, b) => a - b);
 
-    const filterOptions = [
-      { id: "all", label: "All" },
-      ...years.map(year => ({
-        id: String(year),
-        label: String(year)
-      }))
-    ];
+const categories = GALLERY_CONFIG.categories;
+
+const filterOptions = [
+  { id: "all", label: "All" },
+
+  ...categories.map(category => ({
+    id: "category:" + category.id,
+    label: category.name
+  })),
+
+  ...years.map(year => ({
+    id: "year:" + year,
+    label: String(year)
+  }))
+];
 
     filtersContainer.innerHTML = "";
 
@@ -86,10 +94,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const events = getAllEvents();
 
-    const filteredEvents = events.filter(event =>
-      activeFilter === "all" ||
-      String(event.year) === activeFilter
-    );
+const filteredEvents = events.filter(event => {
+
+  if (activeFilter === "all") return true;
+
+  if (activeFilter.startsWith("category:")) {
+    return event.categoryId === activeFilter.replace("category:", "");
+  }
+
+  if (activeFilter.startsWith("year:")) {
+    return String(event.year) === activeFilter.replace("year:", "");
+  }
+
+  return true;
+
+});
 
     contentContainer.innerHTML = "";
 
