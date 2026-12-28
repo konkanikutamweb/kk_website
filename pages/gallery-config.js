@@ -1,0 +1,55 @@
+
+const GALLERY_CONFIG = {
+
+  categories: [
+
+    {
+      id: "christmas",
+      name: "Christmas",
+
+      events: [
+
+        {
+          id: "christmas-2025",
+          year: 2025,
+          title: "Christmas Celebration 2025",
+
+          albumUrl: "",
+
+          thumbnails: [
+            {
+              src: "Images/2025_christmas.jpg",
+              alt: "Christmas Celebration 2025"
+            }
+          ]
+        },
+
+        {
+          id: "christmas-2026",
+          year: 2026,
+          title: "Christmas Celebration 2026",
+
+          albumUrl: "https://photos.app.goo.gl/2jpVY54wcJxJwuoJ9",
+
+          thumbnails: [
+            {
+              src: "Images/christmas_2026_1.jpg",
+              alt: "Christmas Celebration 2026"
+            },
+            {
+              src: "Images/christmas_2026_2.jpg",
+              alt: "Christmas Celebration 2026"
+            },
+            {
+              src: "Images/christmas_2026_3.jpg",
+              alt: "Christmas Celebration 2026"
+            }
+          ]
+        }
+
+      ]
+    }
+
+  ]
+
+};
