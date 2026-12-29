@@ -1042,6 +1042,7 @@
   </div>
 </footer>
 
+<script src="gallery-config.js"></script>
 <script src="pages/monthi_fest_data.js"></script>
 <script src="pages/bbq_2026_data.js"></script>
 <script src="pages/bbq_2025_data.js"></script>
@@ -1169,6 +1170,7 @@ if (driveLink) driveLink.style.display = 'none';
   }
 
   function filterSummerFestSub(sub, btn) { filterSubcategory('summerFestSubFilters', 'summer-fest', sub, btn); }
+
   function filterChristmasSub(sub, btn) {
     filterSubcategory('christmasSubFilters', 'christmas', sub, btn);
 
@@ -1203,12 +1205,79 @@ if (driveLink) driveLink.style.display = 'none';
       renderSet(typeof bbq2025Data !== 'undefined' ? bbq2025Data : undefined, 'BBQ 2025', 'summer-fest', 'bbq-2025', '2025') +
       renderSet(typeof bbq2023Data !== 'undefined' ? bbq2023Data : undefined, 'BBQ 2023', 'summer-fest', 'bbq-2023', '2023') +
       renderSet(typeof bbq2018Data !== 'undefined' ? bbq2018Data : undefined, 'BBQ 2018', 'summer-fest', 'bbq-2018', '2018') +
-      renderSet(typeof xmas2025Data !== 'undefined' ? xmas2025Data : undefined, 'Christmas 2025', 'christmas', 'christmas-2025', 'December 2025') +
       renderSet(typeof easter2026Data !== 'undefined' ? easter2026Data : undefined, 'Easter 2026', 'easter', 'easter-2026', 'April 2026') +
       renderSet(typeof outing2017Data !== 'undefined' ? outing2017Data : undefined, 'Outing 2017', 'other-events', 'outing-2017', '15 July 2017') +
       renderSet(typeof oneDayTour2018Data !== 'undefined' ? oneDayTour2018Data : undefined, 'One Day Tour 2018', 'other-events', 'one-day-tour-2018', '21 April 2018')
     );
   }
+
+  function renderConfiguredChristmas() {
+    const grid = document.getElementById('galleryGrid');
+    if (!grid || typeof GALLERY_CONFIG === 'undefined') return;
+
+    const christmas = GALLERY_CONFIG.categories.find(
+        category => category.id === 'christmas'
+    );
+
+    if (!christmas) return;
+
+    // Add Christmas thumbnails from the new configuration
+    christmas.events.forEach(event => {
+        event.thumbnails.forEach(photo => {
+            const item = document.createElement('div');
+            item.className = 'gallery-item';
+            item.dataset.category = 'christmas';
+            item.dataset.subcategory = event.id;
+
+            const image = document.createElement('img');
+            image.src = photo.src;
+            image.alt = photo.alt || event.title;
+            image.loading = 'lazy';
+
+            const caption = document.createElement('div');
+            caption.className = 'gallery-caption';
+
+            const heading = document.createElement('h4');
+            heading.textContent = event.title;
+
+            const date = document.createElement('span');
+            date.textContent = `December ${event.year}`;
+
+            caption.appendChild(heading);
+            caption.appendChild(date);
+
+            item.appendChild(image);
+            item.appendChild(caption);
+
+            item.addEventListener('click', function () {
+                openLightbox(
+                    photo.src,
+                    event.title,
+                    `December ${event.year}`
+                );
+            });
+
+            grid.appendChild(item);
+        });
+    });
+
+    // Update the existing Google Photos link from the configuration
+    const event2026 = christmas.events.find(
+        event => event.year === 2026
+    );
+
+    const driveLink = document.getElementById('christmas2026DriveLink');
+
+    if (driveLink && event2026 && event2026.albumUrl) {
+        const link = driveLink.querySelector('a');
+
+        if (link) {
+            link.href = event2026.albumUrl;
+        }
+
+        driveLink.style.display = 'none';
+    }
+}
 
   function filterMonthiFestYear(year, btn) {
     document.querySelectorAll('.year-btn').forEach(b => b.classList.remove('active'));
@@ -1612,6 +1681,9 @@ Promise.all(
 
   // Load existing dynamic content
   renderDynamicGallerySets();
+
+  // Load Christmas from the new configuration
+renderConfiguredChristmas();
 
   fetch('docs/our-story.txt')
     .then(r => r.text())
