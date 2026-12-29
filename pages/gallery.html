@@ -46,20 +46,22 @@
 
 <!-- Christmas sub-filter — only visible when Christmas is selected -->
 
-<!-- Christmas sub-filter -->
-<div class="gallery-sub-filters" id="christmasSubFilters">
-  <button class="sub-btn active"
-          data-sub="all"
-          onclick="filterChristmasSub('all', this)">All</button>
 
+<!-- Christmas year filters -->
+<div class="gallery-sub-filters" id="christmasSubFilters">
   <button class="sub-btn"
           data-sub="christmas-2025"
-          onclick="filterChristmasSub('christmas-2025', this)">Christmas 2025</button>
+          onclick="filterChristmasSub('christmas-2025', this)">
+    Christmas 2025
+  </button>
 
   <button class="sub-btn"
           data-sub="christmas-2026"
-          onclick="filterChristmasSub('christmas-2026', this)">Christmas 2026</button>
+          onclick="filterChristmasSub('christmas-2026', this)">
+    Christmas 2026
+  </button>
 </div>
+
 
 
 
@@ -112,14 +114,10 @@
     </div>
   </div>
 
-    <!-- Christmas 2026 - View All Photos -->
-  <div id="christmas2026DriveLink" class="christmas-drive-link">
-    <a href="https://photos.app.goo.gl/2jpVY54wcJxJwuoJ9"
-       target="_blank"
-       rel="noopener noreferrer">
-      📸 View All Christmas 2026 Photos ↗
-    </a>
-  </div>
+  <!-- Configuration-driven Christmas events -->
+<div id="christmasEventsContainer" style="display:none"></div>
+
+
   
   <!-- Dynamic Monthi Fest year gallery (populated by JS) -->
   <div class="gallery-grid" id="monthiFestGrid" style="display:none"></div>
