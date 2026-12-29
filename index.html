@@ -1064,6 +1064,29 @@
     max-width: 700px; margin: 0 auto 1rem; line-height: 1.6;
   }
   .quote-section cite { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* Fix excessive inherited height in Christmas event sections */
+
+#christmasEventsContainer .christmas-event-section {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 25px !important;
+}
+
+#christmasEventsContainer .gallery-grid {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    align-content: start !important;
+}
+
+#christmasEventsContainer .gallery-item {
+    height: auto !important;
+    min-height: 0 !important;
+}
+  
 </style>
 </head>
 <body>
@@ -1876,6 +1899,8 @@ renderConfiguredChristmas();
 }).catch(error => {
   console.error('Error loading website sections:', error);
 });
+
+ 
 
 
 
