@@ -1211,7 +1211,8 @@ if (driveLink) driveLink.style.display = 'none';
     );
   }
 
-  function renderConfiguredChristmas() {
+
+function renderConfiguredChristmas() {
     const grid = document.getElementById('galleryGrid');
     if (!grid || typeof GALLERY_CONFIG === 'undefined') return;
 
@@ -1221,9 +1222,11 @@ if (driveLink) driveLink.style.display = 'none';
 
     if (!christmas) return;
 
-    // Add Christmas thumbnails from the new configuration
     christmas.events.forEach(event => {
-        event.thumbnails.forEach(photo => {
+
+        // Render all thumbnails for this event
+        (event.thumbnails || []).forEach(photo => {
+
             const item = document.createElement('div');
             item.className = 'gallery-item';
             item.dataset.category = 'christmas';
@@ -1259,7 +1262,40 @@ if (driveLink) driveLink.style.display = 'none';
 
             grid.appendChild(item);
         });
+
+        // Automatically create album button when URL exists
+        if (event.albumUrl) {
+
+            const albumButton = document.createElement('a');
+
+            albumButton.className =
+                'gallery-item gallery-album-item';
+
+            albumButton.dataset.category = 'christmas';
+            albumButton.dataset.subcategory = event.id;
+
+            albumButton.href = event.albumUrl;
+            albumButton.target = '_blank';
+            albumButton.rel = 'noopener noreferrer';
+
+            albumButton.textContent =
+                `📸 View All Photos - ${event.year}`;
+
+            grid.appendChild(albumButton);
+        }
     });
+
+    // Hide the old standalone Christmas 2026 link.
+    // Album buttons are now generated from configuration.
+    const driveLink = document.getElementById(
+        'christmas2026DriveLink'
+    );
+
+    if (driveLink) {
+        driveLink.style.display = 'none';
+    }
+}
+
 
     // Update the existing Google Photos link from the configuration
     const event2026 = christmas.events.find(
