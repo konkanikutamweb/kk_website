@@ -55,11 +55,59 @@
   line-height: 1.6;
 }
 
+  
+/* Configuration-driven Christmas gallery */
+
+.christmas-event-section {
+    margin-bottom: 45px;
+}
+
+.christmas-event-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.christmas-event-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--dark);
+}
+
+.christmas-album-link {
+    display: inline-block;
+    padding: 11px 22px;
+    background: var(--gold);
+    color: var(--dark);
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.christmas-album-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+@media (max-width: 600px) {
+    .christmas-event-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
   .christmas-drive-link {
     display: none;
     text-align: center;
     margin: 25px auto;
 }
+
+  
 
 .christmas-drive-link a {
     display: inline-block;
@@ -1131,57 +1179,95 @@ window.addEventListener('popstate', function () {
     'other-events':  'otherEventsSubFilters'
   };
 
-  function filterGallery(category, btn) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const driveLink = document.getElementById('christmas2026DriveLink');
-if (driveLink) driveLink.style.display = 'none';
 
+function filterGallery(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b =>
+        b.classList.remove('active')
+    );
+
+    if (btn) btn.classList.add('active');
+
+    const staticGrid = document.getElementById('galleryGrid');
+    const monthiGrid = document.getElementById('monthiFestGrid');
     const yearFilters = document.getElementById('monthiYearFilters');
-    const staticGrid  = document.getElementById('galleryGrid');
-    const monthiGrid  = document.getElementById('monthiFestGrid');
+    const christmasGrid = document.getElementById('christmasEventsContainer');
+
     const allSubFilterIds = Object.values(SUB_FILTERED_CATEGORIES);
 
+    // Hide all sub-filter bars initially
+    allSubFilterIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+    });
+
     if (category === 'monthi-fest') {
-      if (staticGrid)  staticGrid.style.display  = 'none';
-      if (monthiGrid)  monthiGrid.style.display   = '';
-      if (yearFilters) yearFilters.style.display  = 'flex';
-      allSubFilterIds.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.style.display = 'none';
-      });
-      if (monthiGrid && !monthiGrid.children.length) {
-        const activeBtn = document.querySelector('.year-btn.active') || document.querySelector('.year-btn');
-        if (activeBtn) filterMonthiFestYear(activeBtn.dataset.year, activeBtn);
-      }
-    } else if (SUB_FILTERED_CATEGORIES[category]) {
-      const subFiltersId = SUB_FILTERED_CATEGORIES[category];
-      if (staticGrid)  staticGrid.style.display  = '';
-      if (monthiGrid)  monthiGrid.style.display   = 'none';
-      if (yearFilters) yearFilters.style.display  = 'none';
-      allSubFilterIds.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.style.display = (id === subFiltersId) ? 'flex' : 'none';
-      });
-      document.querySelectorAll('#galleryGrid .gallery-item').forEach(item => {
-        item.style.display = (item.dataset.category === category) ? '' : 'none';
-      });
-      const subFiltersEl = document.getElementById(subFiltersId);
-      const activeSub = subFiltersEl && (subFiltersEl.querySelector('.sub-btn.active') || subFiltersEl.querySelector('.sub-btn'));
-      if (activeSub) filterSubcategory(subFiltersId, category, activeSub.dataset.sub, activeSub);
+        if (staticGrid) staticGrid.style.display = 'none';
+        if (monthiGrid) monthiGrid.style.display = '';
+        if (christmasGrid) christmasGrid.style.display = 'none';
+        if (yearFilters) yearFilters.style.display = 'flex';
+
+        if (monthiGrid && !monthiGrid.children.length) {
+            const activeBtn =
+                document.querySelector('.year-btn.active') ||
+                document.querySelector('.year-btn');
+
+            if (activeBtn) {
+                filterMonthiFestYear(activeBtn.dataset.year, activeBtn);
+            }
+        }
+
+    } else if (category === 'christmas') {
+        if (staticGrid) staticGrid.style.display = 'none';
+        if (monthiGrid) monthiGrid.style.display = 'none';
+        if (yearFilters) yearFilters.style.display = 'none';
+        if (christmasGrid) christmasGrid.style.display = 'block';
+
+        const filters = document.getElementById('christmasSubFilters');
+        if (filters) filters.style.display = 'flex';
+
+        // Show both Christmas events by default
+        filterChristmasSub('all', null);
+
     } else {
-      if (staticGrid)  staticGrid.style.display  = '';
-      if (monthiGrid)  monthiGrid.style.display   = 'none';
-      if (yearFilters) yearFilters.style.display  = 'none';
-      allSubFilterIds.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.style.display = 'none';
-      });
-      document.querySelectorAll('#galleryGrid .gallery-item').forEach(item => {
-        item.style.display = (category === 'all' || item.dataset.category === category) ? '' : 'none';
-      });
+        if (staticGrid) staticGrid.style.display = '';
+        if (monthiGrid) monthiGrid.style.display = 'none';
+        if (christmasGrid) christmasGrid.style.display = 'none';
+        if (yearFilters) yearFilters.style.display = 'none';
+
+        if (SUB_FILTERED_CATEGORIES[category]) {
+            const subFiltersId = SUB_FILTERED_CATEGORIES[category];
+            const filters = document.getElementById(subFiltersId);
+
+            if (filters) filters.style.display = 'flex';
+
+            document.querySelectorAll('#galleryGrid .gallery-item').forEach(item => {
+                item.style.display =
+                    item.dataset.category === category ? '' : 'none';
+            });
+
+            const activeSub = filters &&
+                (filters.querySelector('.sub-btn.active') ||
+                 filters.querySelector('.sub-btn'));
+
+            if (activeSub) {
+                filterSubcategory(
+                    subFiltersId,
+                    category,
+                    activeSub.dataset.sub,
+                    activeSub
+                );
+            }
+
+        } else {
+            document.querySelectorAll('#galleryGrid .gallery-item').forEach(item => {
+                item.style.display =
+                    category === 'all' ||
+                    item.dataset.category === category ? '' : 'none';
+            });
+        }
     }
-  }
+}
+
 
   function filterSubcategory(subFiltersId, category, sub, btn) {
     const subFiltersEl = document.getElementById(subFiltersId);
@@ -1194,16 +1280,29 @@ if (driveLink) driveLink.style.display = 'none';
 
   function filterSummerFestSub(sub, btn) { filterSubcategory('summerFestSubFilters', 'summer-fest', sub, btn); }
 
-  function filterChristmasSub(sub, btn) {
-    filterSubcategory('christmasSubFilters', 'christmas', sub, btn);
 
-    const driveLink = document.getElementById('christmas2026DriveLink');
+function filterChristmasSub(sub, btn) {
+    const filters = document.getElementById('christmasSubFilters');
 
-    if (driveLink) {
-        driveLink.style.display =
-            (sub === 'christmas-2026') ? 'block' : 'none';
+    if (filters) {
+        filters.querySelectorAll('.sub-btn').forEach(b =>
+            b.classList.remove('active')
+        );
     }
+
+    if (btn) btn.classList.add('active');
+
+    const container = document.getElementById('christmasEventsContainer');
+    if (!container) return;
+
+    container.querySelectorAll('.christmas-event-section').forEach(section => {
+        section.style.display =
+            (sub === 'all' || section.dataset.subcategory === sub)
+                ? ''
+                : 'none';
+    });
 }
+
   function filterEasterSub(sub, btn) { filterSubcategory('easterSubFilters', 'easter', sub, btn); }
   function filterOtherEventsSub(sub, btn) { filterSubcategory('otherEventsSubFilters', 'other-events', sub, btn); }
 
@@ -1235,9 +1334,11 @@ if (driveLink) driveLink.style.display = 'none';
   }
 
 
+
 function renderConfiguredChristmas() {
-    const grid = document.getElementById('galleryGrid');
-    if (!grid || typeof GALLERY_CONFIG === 'undefined') return;
+    const container = document.getElementById('christmasEventsContainer');
+
+    if (!container || typeof GALLERY_CONFIG === 'undefined') return;
 
     const christmas = GALLERY_CONFIG.categories.find(
         category => category.id === 'christmas'
@@ -1245,15 +1346,49 @@ function renderConfiguredChristmas() {
 
     if (!christmas) return;
 
+    // Prevent duplicate rendering
+    container.innerHTML = '';
+
     christmas.events.forEach(event => {
 
-        // Render all thumbnails for this event
+        // Create one section per event
+        const section = document.createElement('section');
+        section.className = 'christmas-event-section';
+        section.dataset.subcategory = event.id;
+
+        // Event heading and album button
+        const header = document.createElement('div');
+        header.className = 'christmas-event-header';
+
+        const heading = document.createElement('h3');
+        heading.textContent = event.title;
+
+        header.appendChild(heading);
+
+        // Automatically create album button from configuration
+        if (event.albumUrl) {
+            const albumButton = document.createElement('a');
+
+            albumButton.className = 'christmas-album-link';
+            albumButton.href = event.albumUrl;
+            albumButton.target = '_blank';
+            albumButton.rel = 'noopener noreferrer';
+            albumButton.textContent =
+                `📸 View All ${event.year} Photos ↗`;
+
+            header.appendChild(albumButton);
+        }
+
+        section.appendChild(header);
+
+        // Event thumbnail grid
+        const photoGrid = document.createElement('div');
+        photoGrid.className = 'gallery-grid';
+
         (event.thumbnails || []).forEach(photo => {
 
             const item = document.createElement('div');
             item.className = 'gallery-item';
-            item.dataset.category = 'christmas';
-            item.dataset.subcategory = event.id;
 
             const image = document.createElement('img');
             image.src = photo.src;
@@ -1263,13 +1398,13 @@ function renderConfiguredChristmas() {
             const caption = document.createElement('div');
             caption.className = 'gallery-caption';
 
-            const heading = document.createElement('h4');
-            heading.textContent = event.title;
+            const captionHeading = document.createElement('h4');
+            captionHeading.textContent = event.title;
 
             const date = document.createElement('span');
             date.textContent = `December ${event.year}`;
 
-            caption.appendChild(heading);
+            caption.appendChild(captionHeading);
             caption.appendChild(date);
 
             item.appendChild(image);
@@ -1283,42 +1418,14 @@ function renderConfiguredChristmas() {
                 );
             });
 
-            grid.appendChild(item);
+            photoGrid.appendChild(item);
         });
 
-        // Automatically create album button when URL exists
-        if (event.albumUrl) {
-
-            const albumButton = document.createElement('a');
-
-            albumButton.className =
-                'gallery-item gallery-album-item';
-
-            albumButton.dataset.category = 'christmas';
-            albumButton.dataset.subcategory = event.id;
-
-            albumButton.href = event.albumUrl;
-            albumButton.target = '_blank';
-            albumButton.rel = 'noopener noreferrer';
-
-            albumButton.textContent =
-                `📸 View All Photos - ${event.year}`;
-
-            grid.appendChild(albumButton);
-        }
+        section.appendChild(photoGrid);
+        container.appendChild(section);
     });
-
-    // Hide the old standalone Christmas 2026 link.
-    // Album buttons are now generated from configuration.
-    const driveLink = document.getElementById(
-        'christmas2026DriveLink'
-    );
-
-    if (driveLink) {
-        driveLink.style.display = 'none';
-    }
-
 }
+
 
   function filterMonthiFestYear(year, btn) {
     document.querySelectorAll('.year-btn').forEach(b => b.classList.remove('active'));
