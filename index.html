@@ -1086,13 +1086,7 @@
     height: auto !important;
     min-height: 0 !important;
 }
-  /* Temporary Christmas gallery performance test */
 
-#christmasEventsContainer *,
-#christmasSubFilters .sub-btn {
-    transition: none !important;
-    animation: none !important;
-}
   
 </style>
 </head>
@@ -1338,9 +1332,6 @@ function filterGallery(category, btn) {
 
 
 function filterChristmasSub(sub, btn) {
-  console.time('Christmas filter');
-
-console.log('Filter called:', sub, performance.now());
   
     const filters = document.getElementById('christmasSubFilters');
 
@@ -1364,7 +1355,6 @@ console.log('Filter called:', sub, performance.now());
             (sub === 'all' || eventId === sub) ? 'block' : 'none';
     });
 
-  console.timeEnd('Christmas filter');
 }
 
   function filterEasterSub(sub, btn) { filterSubcategory('easterSubFilters', 'easter', sub, btn); }
