@@ -1317,25 +1317,7 @@ function renderConfiguredChristmas() {
     if (driveLink) {
         driveLink.style.display = 'none';
     }
-}
 
-
-    // Update the existing Google Photos link from the configuration
-    const event2026 = christmas.events.find(
-        event => event.year === 2026
-    );
-
-    const driveLink = document.getElementById('christmas2026DriveLink');
-
-    if (driveLink && event2026 && event2026.albumUrl) {
-        const link = driveLink.querySelector('a');
-
-        if (link) {
-            link.href = event2026.albumUrl;
-        }
-
-        driveLink.style.display = 'none';
-    }
 }
 
   function filterMonthiFestYear(year, btn) {
