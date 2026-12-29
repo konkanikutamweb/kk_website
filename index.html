@@ -1331,6 +1331,10 @@ function filterGallery(category, btn) {
 
 
 function filterChristmasSub(sub, btn) {
+  console.time('Christmas filter');
+
+console.log('Filter called:', sub, performance.now());
+  
     const filters = document.getElementById('christmasSubFilters');
 
     if (filters) {
@@ -1352,6 +1356,8 @@ function filterChristmasSub(sub, btn) {
         section.style.display =
             (sub === 'all' || eventId === sub) ? 'block' : 'none';
     });
+
+  console.timeEnd('Christmas filter');
 }
 
   function filterEasterSub(sub, btn) { filterSubcategory('easterSubFilters', 'easter', sub, btn); }
