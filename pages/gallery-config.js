@@ -14,7 +14,7 @@ const GALLERY_CONFIG = {
           year: 2025,
           title: "Christmas Celebration 2025",
 
-          albumUrl: "",
+          albumUrl: "https://photos.app.goo.gl/Pm9UkGhGm4WzaVYQ6",
 
           thumbnails: [
             {
