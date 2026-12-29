@@ -1285,21 +1285,23 @@ function filterChristmasSub(sub, btn) {
     const filters = document.getElementById('christmasSubFilters');
 
     if (filters) {
-        filters.querySelectorAll('.sub-btn').forEach(b =>
-            b.classList.remove('active')
-        );
+        filters.querySelectorAll('.sub-btn').forEach(b => {
+            b.classList.remove('active');
+        });
     }
 
-    if (btn) btn.classList.add('active');
+    if (btn) {
+        btn.classList.add('active');
+    }
 
     const container = document.getElementById('christmasEventsContainer');
     if (!container) return;
 
     container.querySelectorAll('.christmas-event-section').forEach(section => {
+        const eventId = section.dataset.subcategory;
+
         section.style.display =
-            (sub === 'all' || section.dataset.subcategory === sub)
-                ? ''
-                : 'none';
+            (sub === 'all' || eventId === sub) ? 'block' : 'none';
     });
 }
 
