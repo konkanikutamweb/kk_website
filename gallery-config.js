@@ -9,21 +9,7 @@ const GALLERY_CONFIG = {
 
       events: [
 
-        {
-          id: "christmas-2025",
-          year: 2025,
-          title: "Christmas Celebration 2025",
-
-          albumUrl: "https://photos.app.goo.gl/Pm9UkGhGm4WzaVYQ6",
-
-          thumbnails: [
-            {
-              src: "Images/2025_christmas.jpg",
-              alt: "Christmas Celebration 2025"
-            }
-          ]
-        },
-
+        
         {
           id: "christmas-2026",
           year: 2026,
@@ -45,7 +31,23 @@ const GALLERY_CONFIG = {
               alt: "Christmas Celebration 2026"
             }
           ]
+        },
+
+        {
+          id: "christmas-2025",
+          year: 2025,
+          title: "Christmas Celebration 2025",
+
+          albumUrl: "https://photos.app.goo.gl/Pm9UkGhGm4WzaVYQ6",
+
+          thumbnails: [
+            {
+              src: "Images/2025_christmas.jpg",
+              alt: "Christmas Celebration 2025"
+            }
+          ]
         }
+
 
       ]
     }
