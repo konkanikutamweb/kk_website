@@ -1603,11 +1603,27 @@ function renderConfiguredEaster() {
         const header = document.createElement('div');
         header.className = 'christmas-event-header';
 
-        const heading = document.createElement('h3');
-        heading.textContent = event.title;
+const heading = document.createElement('h3');
+heading.textContent = event.title;
 
-        header.appendChild(heading);
-        section.appendChild(header);
+header.appendChild(heading);
+
+// Album button - same as Christmas
+if (event.albumUrl) {
+
+    const albumButton = document.createElement('a');
+
+    albumButton.className = 'christmas-album-link';
+    albumButton.href = event.albumUrl;
+    albumButton.target = '_blank';
+    albumButton.rel = 'noopener noreferrer';
+    albumButton.textContent =
+        `📸 View All ${event.year} Photos ↗`;
+
+    header.appendChild(albumButton);
+}
+
+section.appendChild(header);
 
         const photoGrid = document.createElement('div');
         photoGrid.className = 'gallery-grid';
@@ -1648,17 +1664,6 @@ function renderConfiguredEaster() {
 
         section.appendChild(photoGrid);
 
-        // Album link
-        if (event.albumUrl) {
-            const albumLink = document.createElement('a');
-            albumLink.href = event.albumUrl;
-            albumLink.target = '_blank';
-            albumLink.rel = 'noopener noreferrer';
-            albumLink.textContent = 'View Full Album';
-            albumLink.className = 'album-link';
-
-            section.appendChild(albumLink);
-        }
 
         container.appendChild(section);
     });
