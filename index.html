@@ -1230,7 +1230,9 @@ window.addEventListener('popstate', function () {
   };
 
 
+
 function filterGallery(category, btn) {
+
     document.querySelectorAll('.filter-btn').forEach(b =>
         b.classList.remove('active')
     );
@@ -1240,23 +1242,34 @@ function filterGallery(category, btn) {
     const staticGrid = document.getElementById('galleryGrid');
     const monthiGrid = document.getElementById('monthiFestGrid');
     const yearFilters = document.getElementById('monthiYearFilters');
+
     const christmasGrid = document.getElementById('christmasEventsContainer');
+    const easterGrid = document.getElementById('easterEventsContainer');
 
     const allSubFilterIds = Object.values(SUB_FILTERED_CATEGORIES);
 
-    // Hide all sub-filter bars initially
+    // Hide all sub-filter bars first
     allSubFilterIds.forEach(id => {
         const el = document.getElementById(id);
         if (el) el.style.display = 'none';
     });
 
+    // Hide all gallery containers first
+    if (staticGrid) staticGrid.style.display = 'none';
+    if (monthiGrid) monthiGrid.style.display = 'none';
+    if (christmasGrid) christmasGrid.style.display = 'none';
+    if (easterGrid) easterGrid.style.display = 'none';
+    if (yearFilters) yearFilters.style.display = 'none';
+
+
+    // MONTHI FEST
     if (category === 'monthi-fest') {
-        if (staticGrid) staticGrid.style.display = 'none';
+
         if (monthiGrid) monthiGrid.style.display = '';
-        if (christmasGrid) christmasGrid.style.display = 'none';
         if (yearFilters) yearFilters.style.display = 'flex';
 
         if (monthiGrid && !monthiGrid.children.length) {
+
             const activeBtn =
                 document.querySelector('.year-btn.active') ||
                 document.querySelector('.year-btn');
@@ -1266,47 +1279,39 @@ function filterGallery(category, btn) {
             }
         }
 
-    } else if (category === 'christmas') {
-        if (staticGrid) staticGrid.style.display = 'none';
-        if (monthiGrid) monthiGrid.style.display = 'none';
-        if (yearFilters) yearFilters.style.display = 'none';
+    }
+
+    // CHRISTMAS
+    else if (category === 'christmas') {
+
         if (christmasGrid) christmasGrid.style.display = 'block';
 
         const filters = document.getElementById('christmasSubFilters');
         if (filters) filters.style.display = 'flex';
 
-        // Show both Christmas events by default
         filterChristmasSub('all', null);
 
-    }  else if (category === 'easter') {
+    }
 
-    const christmasGrid = document.getElementById('christmasEventsContainer');
-    const easterGrid = document.getElementById('easterEventsContainer');
+    // EASTER
+    else if (category === 'easter') {
 
-    if (staticGrid) staticGrid.style.display = 'none';
-    if (monthiGrid) monthiGrid.style.display = 'none';
-    if (yearFilters) yearFilters.style.display = 'none';
+        if (easterGrid) easterGrid.style.display = 'block';
 
-    if (christmasGrid) christmasGrid.style.display = 'none';
-    if (easterGrid) easterGrid.style.display = 'block';
+        const filters = document.getElementById('easterSubFilters');
+        if (filters) filters.style.display = 'flex';
 
-    allSubFilterIds.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) {
-            el.style.display =
-                id === 'easterSubFilters' ? 'flex' : 'none';
-        }
-    });
+        filterEasterSub('all', null);
 
-    filterEasterSub('all', null);
+    }
 
-    } else {
+    // ALL OTHER CATEGORIES
+    else {
+
         if (staticGrid) staticGrid.style.display = '';
-        if (monthiGrid) monthiGrid.style.display = 'none';
-        if (christmasGrid) christmasGrid.style.display = 'none';
-        if (yearFilters) yearFilters.style.display = 'none';
 
         if (SUB_FILTERED_CATEGORIES[category]) {
+
             const subFiltersId = SUB_FILTERED_CATEGORIES[category];
             const filters = document.getElementById(subFiltersId);
 
@@ -1331,6 +1336,7 @@ function filterGallery(category, btn) {
             }
 
         } else {
+
             document.querySelectorAll('#galleryGrid .gallery-item').forEach(item => {
                 item.style.display =
                     category === 'all' ||
@@ -1339,6 +1345,7 @@ function filterGallery(category, btn) {
         }
     }
 }
+
 
 
   function filterSubcategory(subFiltersId, category, sub, btn) {
