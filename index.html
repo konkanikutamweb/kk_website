@@ -1278,7 +1278,27 @@ function filterGallery(category, btn) {
         // Show both Christmas events by default
         filterChristmasSub('all', null);
 
-    } else {
+    }  else if (category === 'easter') {
+
+    const christmasGrid = document.getElementById('christmasEventsContainer');
+    const easterGrid = document.getElementById('easterEventsContainer');
+
+    if (staticGrid) staticGrid.style.display = 'none';
+    if (monthiGrid) monthiGrid.style.display = 'none';
+    if (yearFilters) yearFilters.style.display = 'none';
+
+    if (christmasGrid) christmasGrid.style.display = 'none';
+    if (easterGrid) easterGrid.style.display = 'block';
+
+    allSubFilterIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.style.display =
+                id === 'easterSubFilters' ? 'flex' : 'none';
+        }
+    });
+
+    filterEasterSub('all', null);else {
         if (staticGrid) staticGrid.style.display = '';
         if (monthiGrid) monthiGrid.style.display = 'none';
         if (christmasGrid) christmasGrid.style.display = 'none';
@@ -1356,7 +1376,32 @@ function filterChristmasSub(sub, btn) {
     });
 }
 
-  function filterEasterSub(sub, btn) { filterSubcategory('easterSubFilters', 'easter', sub, btn); }
+  function filterEasterSub(sub, btn) {
+
+    const filters = document.getElementById('easterSubFilters');
+
+    if (filters) {
+        filters.querySelectorAll('.sub-btn').forEach(button => {
+            button.classList.remove('active');
+        });
+    }
+
+    if (btn) {
+        btn.classList.add('active');
+    }
+
+    const container = document.getElementById('easterEventsContainer');
+    if (!container) return;
+
+    container.querySelectorAll('.christmas-event-section').forEach(section => {
+        section.style.display =
+            (sub === 'all' || section.dataset.subcategory === sub)
+                ? 'block'
+                : 'none';
+    });
+}
+
+  
   function filterOtherEventsSub(sub, btn) { filterSubcategory('otherEventsSubFilters', 'other-events', sub, btn); }
 
   function renderDynamicGallerySets() {
@@ -1508,6 +1553,115 @@ function renderConfiguredChristmas() {
 
     // Christmas main category shows all years initially
     filterChristmasSub('all', null);
+}
+
+function renderConfiguredEaster() {
+
+    const container = document.getElementById('easterEventsContainer');
+    const filters = document.getElementById('easterSubFilters');
+
+    if (!container || !filters || typeof GALLERY_CONFIG === 'undefined') return;
+
+    const easter = GALLERY_CONFIG.categories.find(
+        category => category.id === 'easter'
+    );
+
+    if (!easter) return;
+
+    // Newest year first
+    const events = [...easter.events].sort(
+        (a, b) => Number(b.year) - Number(a.year)
+    );
+
+    filters.innerHTML = '';
+    container.innerHTML = '';
+
+    // Generate year buttons
+    events.forEach(event => {
+
+        const button = document.createElement('button');
+        button.className = 'sub-btn';
+        button.dataset.sub = event.id;
+        button.textContent = event.year;
+
+        button.addEventListener('click', function () {
+            filterEasterSub(event.id, this);
+        });
+
+        filters.appendChild(button);
+    });
+
+    // Generate event sections and photos
+    events.forEach(event => {
+
+        const section = document.createElement('section');
+        section.className = 'christmas-event-section';
+        section.dataset.subcategory = event.id;
+
+        const header = document.createElement('div');
+        header.className = 'christmas-event-header';
+
+        const heading = document.createElement('h3');
+        heading.textContent = event.title;
+
+        header.appendChild(heading);
+        section.appendChild(header);
+
+        const photoGrid = document.createElement('div');
+        photoGrid.className = 'gallery-grid';
+
+        event.thumbnails.forEach(photo => {
+
+            const src = photo.src.replace(/ /g, '%20');
+
+            const item = document.createElement('div');
+            item.className = 'gallery-item';
+
+            const image = document.createElement('img');
+            image.src = src;
+            image.alt = photo.alt || event.title;
+            image.loading = 'lazy';
+
+            const caption = document.createElement('div');
+            caption.className = 'gallery-caption';
+
+            const captionHeading = document.createElement('h4');
+            captionHeading.textContent = event.title;
+
+            const date = document.createElement('span');
+            date.textContent = event.year;
+
+            caption.appendChild(captionHeading);
+            caption.appendChild(date);
+
+            item.appendChild(image);
+            item.appendChild(caption);
+
+            item.addEventListener('click', function () {
+                openLightbox(src, event.title, String(event.year));
+            });
+
+            photoGrid.appendChild(item);
+        });
+
+        section.appendChild(photoGrid);
+
+        // Album link
+        if (event.albumUrl) {
+            const albumLink = document.createElement('a');
+            albumLink.href = event.albumUrl;
+            albumLink.target = '_blank';
+            albumLink.rel = 'noopener noreferrer';
+            albumLink.textContent = 'View Full Album';
+            albumLink.className = 'album-link';
+
+            section.appendChild(albumLink);
+        }
+
+        container.appendChild(section);
+    });
+
+    filterEasterSub('all', null);
 }
 
 
@@ -1916,6 +2070,7 @@ Promise.all(
 
   // Load Christmas from the new configuration
 renderConfiguredChristmas();
+  renderConfiguredEaster();
 
   fetch('docs/our-story.txt')
     .then(r => r.text())
