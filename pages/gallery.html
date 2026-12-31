@@ -55,10 +55,11 @@
 
 
   <!-- Easter sub-filter — only visible when Easter is selected -->
-  <div class="gallery-sub-filters" id="easterSubFilters">
-    <button class="sub-btn active" data-sub="all" onclick="filterEasterSub('all', this)">All</button>
-    <button class="sub-btn" data-sub="easter-2026" onclick="filterEasterSub('easter-2026', this)">Easter 2026</button>
-  </div>
+<!-- Easter year filters generated from GALLERY_CONFIG -->
+<div class="gallery-sub-filters" id="easterSubFilters"></div>
+
+<!-- Configuration-driven Easter gallery -->
+<div id="easterEventsContainer" style="display:none"></div>
 
   <!-- Other Events sub-filter — only visible when Other Events is selected -->
   <div class="gallery-sub-filters" id="otherEventsSubFilters">
