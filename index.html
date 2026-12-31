@@ -1442,29 +1442,29 @@ function filterChristmasSub(sub, btn) {
 
 
 
-function renderConfiguredChristmas() {
 
-    const container = document.getElementById('christmasEventsContainer');
-    const filters = document.getElementById('christmasSubFilters');
+function renderConfiguredEvent(categoryId, containerId, filtersId) {
+
+    const container = document.getElementById(containerId);
+    const filters = document.getElementById(filtersId);
 
     if (!container || !filters || typeof GALLERY_CONFIG === 'undefined') return;
 
-    const christmas = GALLERY_CONFIG.categories.find(
-        category => category.id === 'christmas'
+    const category = GALLERY_CONFIG.categories.find(
+        item => item.id === categoryId
     );
 
-    if (!christmas) return;
+    if (!category) return;
 
-    // Always display newest Christmas event first
-    const events = [...christmas.events].sort(
+    // Newest year first
+    const events = [...category.events].sort(
         (a, b) => Number(b.year) - Number(a.year)
     );
 
-    // Clear existing content
     filters.innerHTML = '';
     container.innerHTML = '';
 
-    // Generate year filter buttons from configuration
+    // Generate year filter buttons
     events.forEach(event => {
 
         const button = document.createElement('button');
@@ -1474,14 +1474,19 @@ function renderConfiguredChristmas() {
         button.textContent = event.year;
 
         button.addEventListener('click', function () {
-            filterChristmasSub(event.id, this);
+            filterConfiguredEventSub(
+                categoryId,
+                containerId,
+                filtersId,
+                event.id,
+                this
+            );
         });
 
         filters.appendChild(button);
-
     });
 
-    // Generate Christmas event sections
+    // Generate event sections
     events.forEach(event => {
 
         const section = document.createElement('section');
@@ -1489,7 +1494,7 @@ function renderConfiguredChristmas() {
         section.className = 'christmas-event-section';
         section.dataset.subcategory = event.id;
 
-        // Event heading and album button
+        // Event heading and album link
         const header = document.createElement('div');
         header.className = 'christmas-event-header';
 
@@ -1514,128 +1519,11 @@ function renderConfiguredChristmas() {
 
         section.appendChild(header);
 
-        // Event thumbnails
+        // Thumbnails
         const photoGrid = document.createElement('div');
         photoGrid.className = 'gallery-grid';
 
         (event.thumbnails || []).forEach(photo => {
-
-            const item = document.createElement('div');
-            item.className = 'gallery-item';
-
-            const image = document.createElement('img');
-            image.src = photo.src;
-            image.alt = photo.alt || event.title;
-            image.loading = 'lazy';
-
-            const caption = document.createElement('div');
-            caption.className = 'gallery-caption';
-
-            const captionHeading = document.createElement('h4');
-            captionHeading.textContent = event.title;
-
-            const date = document.createElement('span');
-            date.textContent = `December ${event.year}`;
-
-            caption.appendChild(captionHeading);
-            caption.appendChild(date);
-
-            item.appendChild(image);
-            item.appendChild(caption);
-
-            item.addEventListener('click', function () {
-                openLightbox(
-                    photo.src,
-                    event.title,
-                    `December ${event.year}`
-                );
-            });
-
-            photoGrid.appendChild(item);
-
-        });
-
-        section.appendChild(photoGrid);
-        container.appendChild(section);
-
-    });
-
-    // Christmas main category shows all years initially
-    filterChristmasSub('all', null);
-}
-
-function renderConfiguredEaster() {
-
-    const container = document.getElementById('easterEventsContainer');
-    const filters = document.getElementById('easterSubFilters');
-
-    if (!container || !filters || typeof GALLERY_CONFIG === 'undefined') return;
-
-    const easter = GALLERY_CONFIG.categories.find(
-        category => category.id === 'easter'
-    );
-
-    if (!easter) return;
-
-    // Newest year first
-    const events = [...easter.events].sort(
-        (a, b) => Number(b.year) - Number(a.year)
-    );
-
-    filters.innerHTML = '';
-    container.innerHTML = '';
-
-    // Generate year buttons
-    events.forEach(event => {
-
-        const button = document.createElement('button');
-        button.className = 'sub-btn';
-        button.dataset.sub = event.id;
-        button.textContent = event.year;
-
-        button.addEventListener('click', function () {
-            filterEasterSub(event.id, this);
-        });
-
-        filters.appendChild(button);
-    });
-
-    // Generate event sections and photos
-    events.forEach(event => {
-
-        const section = document.createElement('section');
-        section.className = 'christmas-event-section';
-        section.dataset.subcategory = event.id;
-
-        const header = document.createElement('div');
-        header.className = 'christmas-event-header';
-
-const heading = document.createElement('h3');
-heading.textContent = event.title;
-
-header.appendChild(heading);
-
-// Album button - same as Christmas
-if (event.albumUrl) {
-
-    const albumButton = document.createElement('a');
-
-    albumButton.className = 'christmas-album-link';
-    albumButton.href = event.albumUrl;
-    albumButton.target = '_blank';
-    albumButton.rel = 'noopener noreferrer';
-    albumButton.textContent =
-        `📸 View All ${event.year} Photos ↗`;
-
-    header.appendChild(albumButton);
-}
-
-section.appendChild(header);
-
-        const photoGrid = document.createElement('div');
-        photoGrid.className = 'gallery-grid';
-
-        event.thumbnails.forEach(photo => {
 
             const src = photo.src.replace(/ /g, '%20');
 
@@ -1653,8 +1541,13 @@ section.appendChild(header);
             const captionHeading = document.createElement('h4');
             captionHeading.textContent = event.title;
 
+            const dateLabel = event.dateLabel ||
+                (categoryId === 'christmas'
+                    ? `December ${event.year}`
+                    : String(event.year));
+
             const date = document.createElement('span');
-            date.textContent = event.year;
+            date.textContent = dateLabel;
 
             caption.appendChild(captionHeading);
             caption.appendChild(date);
@@ -1663,20 +1556,82 @@ section.appendChild(header);
             item.appendChild(caption);
 
             item.addEventListener('click', function () {
-                openLightbox(src, event.title, String(event.year));
+                openLightbox(src, event.title, dateLabel);
             });
 
             photoGrid.appendChild(item);
         });
 
         section.appendChild(photoGrid);
-
-
         container.appendChild(section);
     });
 
-    filterEasterSub('all', null);
+    // Show all events initially
+    filterConfiguredEventSub(
+        categoryId,
+        containerId,
+        filtersId,
+        'all',
+        null
+    );
 }
+
+
+// Common filter for configured galleries
+function filterConfiguredEventSub(
+    categoryId,
+    containerId,
+    filtersId,
+    sub,
+    btn
+) {
+
+    const filters = document.getElementById(filtersId);
+
+    if (filters) {
+        filters.querySelectorAll('.sub-btn').forEach(button => {
+            button.classList.remove('active');
+        });
+    }
+
+    if (btn) {
+        btn.classList.add('active');
+    }
+
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    container.querySelectorAll('.christmas-event-section').forEach(section => {
+
+        section.style.display =
+            (sub === 'all' || section.dataset.subcategory === sub)
+                ? 'block'
+                : 'none';
+    });
+}
+
+
+// Keep existing filter names for compatibility
+function filterChristmasSub(sub, btn) {
+    filterConfiguredEventSub(
+        'christmas',
+        'christmasEventsContainer',
+        'christmasSubFilters',
+        sub,
+        btn
+    );
+}
+
+function filterEasterSub(sub, btn) {
+    filterConfiguredEventSub(
+        'easter',
+        'easterEventsContainer',
+        'easterSubFilters',
+        sub,
+        btn
+    );
+}
+
 
 
   function filterMonthiFestYear(year, btn) {
@@ -2082,9 +2037,19 @@ Promise.all(
   // Load existing dynamic content
   renderDynamicGallerySets();
 
-  // Load Christmas from the new configuration
-renderConfiguredChristmas();
-  renderConfiguredEaster();
+
+// Load configured event galleries
+renderConfiguredEvent(
+    'christmas',
+    'christmasEventsContainer',
+    'christmasSubFilters'
+);
+
+renderConfiguredEvent(
+    'easter',
+    'easterEventsContainer',
+    'easterSubFilters'
+);
 
   fetch('docs/our-story.txt')
     .then(r => r.text())
