@@ -46,8 +46,40 @@ const GALLERY_CONFIG = {
               alt: "Christmas Celebration 2025"
             }
           ]
+        },
+
+                {
+          id: "christmas-2024",
+          year: 2024,
+          title: "Christmas Celebration 2024",
+
+          albumUrl: "https://photos.app.goo.gl/bQxXV966HBk7jr6i9",
+
+          thumbnails: [
+            {
+              src: "Images/2024_christmas.jpg",
+              alt: "Christmas Celebration 2024"
+            }
+          ]
+        },
+
+                {
+          id: "christmas-2023",
+          year: 2023,
+          title: "Christmas Celebration 2023",
+
+          albumUrl: "https://photos.app.goo.gl/YBV6xtJq478GoZAGA",
+
+          thumbnails: [
+            {
+              src: "Images/2023_christmas.jpg",
+              alt: "Christmas Celebration 2023"
+            }
+          ]
         }
 
+
+        
 
       ]
     },
