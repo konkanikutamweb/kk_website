@@ -194,7 +194,30 @@ const GALLERY_CONFIG = {
             ]
         }
     ]
+},
+
+
+    
+{
+    id: "otherevents",
+    name: "OtherEvents",
+    events: [
+        {
+            id: "onedaytour2018",
+            year: 2018,
+            title: "One Day Tour 2018",
+
+            albumUrl: "https://photos.app.goo.gl/jXtY2Pd4ApGkUXUMA",
+
+            thumbnails: [
+                { src: "Images/2026/easter_2026/10231764002713123.jpg", alt: "Easter 2026" },
+                { src: "Images/2026/easter_2026/10231764010953329.jpg", alt: "Easter 2026" }
+            ]
+        }
+    ]
 }
+
+    
 
 
   ]
