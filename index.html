@@ -1334,7 +1334,10 @@ if (category === 'all') {
     // MONTHI FEST
  else if (category === 'monthi-fest') {
 
-        if (monthiGrid) monthiGrid.style.display = '';
+        if (monthiGrid) {
+    monthiGrid.style.display = '';
+    showAllMonthiFestYears();
+}
         if (yearFilters) yearFilters.style.display = 'flex';
 
         if (monthiGrid && !monthiGrid.children.length) {
@@ -1728,7 +1731,36 @@ function filterEasterSub(sub, btn) {
     );
 }
 
+function showAllMonthiFestYears() {
 
+    document.querySelectorAll('.year-btn').forEach(b =>
+        b.classList.remove('active')
+    );
+
+    const grid = document.getElementById('monthiFestGrid');
+
+    if (!grid || typeof monthiFestData === 'undefined') return;
+
+    grid.innerHTML = Object.keys(monthiFestData)
+        .sort((a, b) => Number(b) - Number(a))
+        .map(year => {
+
+            const data = monthiFestData[year];
+
+            return data.images.map(img => {
+
+                const src = (data.folder + '/' + img).replace(/ /g, '%20');
+                const esc = src.replace(/'/g, "\\'");
+
+                return `<div class="gallery-item" data-category="monthi-fest" onclick="openLightbox('${esc}', 'Monthi Fest ${year}', 'September ${year}')">` +
+                    `<img src="${src}" alt="Monthi Fest ${year}" loading="lazy">` +
+                    `<div class="gallery-caption"><h4>Monthi Fest ${year}</h4><span>September ${year}</span></div>` +
+                    `</div>`;
+
+            }).join('');
+
+        }).join('');
+}
 
   function filterMonthiFestYear(year, btn) {
     document.querySelectorAll('.year-btn').forEach(b => b.classList.remove('active'));
