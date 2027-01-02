@@ -1287,9 +1287,52 @@ function filterGallery(category, btn) {
   if (otherEventsGrid) otherEventsGrid.style.display = 'none';
     if (yearFilters) yearFilters.style.display = 'none';
 
+// ALL CATEGORIES
+if (category === 'all') {
 
+    if (staticGrid) staticGrid.style.display = '';
+    if (monthiGrid) monthiGrid.style.display = '';
+    if (christmasGrid) christmasGrid.style.display = 'block';
+    if (easterGrid) easterGrid.style.display = 'block';
+    if (summerFestGrid) summerFestGrid.style.display = 'block';
+    if (otherEventsGrid) otherEventsGrid.style.display = 'block';
+
+    // Show all configured event years
+    filterConfiguredEventSub(
+        'christmas',
+        'christmasEventsContainer',
+        'christmasSubFilters',
+        'all',
+        null
+    );
+
+    filterConfiguredEventSub(
+        'easter',
+        'easterEventsContainer',
+        'easterSubFilters',
+        'all',
+        null
+    );
+
+    filterConfiguredEventSub(
+        'summer-fest',
+        'summerFestEventsContainer',
+        'summerFestSubFilters',
+        'all',
+        null
+    );
+
+    filterConfiguredEventSub(
+        'other-events',
+        'otherEventsEventsContainer',
+        'otherEventsSubFilters',
+        'all',
+        null
+    );
+
+}
     // MONTHI FEST
-    if (category === 'monthi-fest') {
+ else if (category === 'monthi-fest') {
 
         if (monthiGrid) monthiGrid.style.display = '';
         if (yearFilters) yearFilters.style.display = 'flex';
