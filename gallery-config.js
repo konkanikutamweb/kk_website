@@ -146,6 +146,28 @@ const GALLERY_CONFIG = {
               src: "Images/2018_summer_fest.jpg",
               alt: "Summer Fest 2018"
             }]
+    },
+    {
+      id: "summer-fest-2017",
+      year: 2017,
+      title: "Summer Fest 2017",
+      albumUrl: "https://photos.app.goo.gl/HnAdtTmbTZNy5XPn6",
+      thumbnails: [
+            {
+              src: "Images/2017_summer_fest.jpg",
+              alt: "Summer Fest 2017"
+            }]
+    },
+    {
+      id: "summer-fest-2015",
+      year: 2015,
+      title: "Summer Fest 2015",
+      albumUrl: "https://photos.app.goo.gl/Xwtc7E8nZfkmMCNN6",
+      thumbnails: [
+            {
+              src: "Images/2015_summer_fest.jpg",
+              alt: "Summer Fest 2015"
+            }]
     }
 
 
