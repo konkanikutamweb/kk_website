@@ -34,14 +34,12 @@
     <button class="year-btn" data-year="2005" onclick="filterMonthiFestYear('2005', this)">2005</button>
   </div>
 
-  <!-- Summer Fest sub-filter — only visible when Summer Fest is selected -->
-  <div class="gallery-sub-filters" id="summerFestSubFilters">
-    <button class="sub-btn active" data-sub="all" onclick="filterSummerFestSub('all', this)">All</button>
-    <button class="sub-btn" data-sub="bbq-2026" onclick="filterSummerFestSub('bbq-2026', this)">BBQ 2026</button>
-    <button class="sub-btn" data-sub="bbq-2025" onclick="filterSummerFestSub('bbq-2025', this)">BBQ 2025</button>
-    <button class="sub-btn" data-sub="bbq-2023" onclick="filterSummerFestSub('bbq-2023', this)">BBQ 2023</button>
-    <button class="sub-btn" data-sub="bbq-2018" onclick="filterSummerFestSub('bbq-2018', this)">BBQ 2018</button>
-  </div>
+
+<!-- Summer Fest year filters generated from GALLERY_CONFIG -->
+<div class="gallery-sub-filters" id="summerFestSubFilters"></div>
+
+<!-- Configuration-driven Summer Fest gallery -->
+<div id="summerFestEventsContainer" style="display:none"></div>
 
 
 <!-- Christmas sub-filter — only visible when Christmas is selected -->
