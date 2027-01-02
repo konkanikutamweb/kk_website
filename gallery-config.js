@@ -125,6 +125,17 @@ const GALLERY_CONFIG = {
               alt: "Summer Fest 2024"
             }]
     },
+        {
+      id: "summer-fest-2023",
+      year: 2023,
+      title: "Summer Fest 2023",
+      albumUrl: "https://photos.app.goo.gl/rcx4kPH2ux5oQU3m6",
+      thumbnails: [
+            {
+              src: "Images/2023_summer_fest.JPG",
+              alt: "Summer Fest 2023"
+            }]
+    },
     {
       id: "summer-fest-2018",
       year: 2018,
@@ -136,6 +147,9 @@ const GALLERY_CONFIG = {
               alt: "Summer Fest 2018"
             }]
     }
+
+
+    
   ]
 },
 
