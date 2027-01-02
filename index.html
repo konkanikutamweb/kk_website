@@ -1914,17 +1914,10 @@ Promise.all(
 
 
 // Load configured event galleries
-renderConfiguredEvent(
-    'christmas',
-    'christmasEventsContainer',
-    'christmasSubFilters'
-);
-
-renderConfiguredEvent(
-    'easter',
-    'easterEventsContainer',
-    'easterSubFilters'
-);
+renderConfiguredEvent('christmas', 'christmasEventsContainer', 'christmasSubFilters');
+renderConfiguredEvent('easter', 'easterEventsContainer', 'easterSubFilters');
+renderConfiguredEvent('summer-fest', 'summerFestEventsContainer', 'summerFestSubFilters');
+  
 
   fetch('docs/our-story.txt')
     .then(r => r.text())
