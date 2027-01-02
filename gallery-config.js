@@ -210,8 +210,7 @@ const GALLERY_CONFIG = {
             albumUrl: "https://photos.app.goo.gl/jXtY2Pd4ApGkUXUMA",
 
             thumbnails: [
-                { src: "Images/2026/easter_2026/10231764002713123.jpg", alt: "Easter 2026" },
-                { src: "Images/2026/easter_2026/10231764010953329.jpg", alt: "Easter 2026" }
+                { src: "Images/2026/2018OneDay.jpg", alt: "2018 One Day Trip" }
             ]
         }
     ]
