@@ -199,8 +199,8 @@ const GALLERY_CONFIG = {
 
     
 {
-    id: "otherevents",
-    name: "OtherEvents",
+    id: "other-events",
+    name: "Other Events",
     events: [
         {
             id: "onedaytour2018",
