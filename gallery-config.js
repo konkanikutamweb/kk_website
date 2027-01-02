@@ -84,6 +84,41 @@ const GALLERY_CONFIG = {
       ]
     },
 
+    {
+  id: "summer-fest",
+  name: "Summer Fest",
+  events: [
+    {
+      id: "summer-fest-2026",
+      year: 2026,
+      title: "Summer Fest 2026",
+      albumUrl: "https://photos.app.goo.gl/LgvCiRNti3C1jdL49",
+      thumbnails: []
+    },
+    {
+      id: "summer-fest-2025",
+      year: 2025,
+      title: "Summer Fest 2025",
+      albumUrl: "https://photos.app.goo.gl/KGSLcqNcd73YNaZw9",
+      thumbnails: []
+    },
+    {
+      id: "summer-fest-2024",
+      year: 2024,
+      title: "Summer Fest 2024",
+      albumUrl: "https://photos.app.goo.gl/832FDAubq1DPawo86",
+      thumbnails: []
+    },
+    {
+      id: "summer-fest-2018",
+      year: 2018,
+      title: "Summer Fest 2018",
+      albumUrl: "https://photos.app.goo.gl/jcDLvLu8NUYiPrxr7",
+      thumbnails: []
+    }
+  ]
+},
+
 
     
 {
