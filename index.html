@@ -1268,6 +1268,7 @@ function filterGallery(category, btn) {
     const christmasGrid = document.getElementById('christmasEventsContainer');
     const easterGrid = document.getElementById('easterEventsContainer');
     const summerFestGrid = document.getElementById('summerFestEventsContainer');
+  const otherEventsGrid = document.getElementById('otherEventsEventsContainer');
 
     const allSubFilterIds = Object.values(SUB_FILTERED_CATEGORIES);
 
@@ -1283,6 +1284,7 @@ function filterGallery(category, btn) {
     if (christmasGrid) christmasGrid.style.display = 'none';
     if (easterGrid) easterGrid.style.display = 'none';
     if (summerFestGrid) summerFestGrid.style.display = 'none';
+  if (otherEventsGrid) otherEventsGrid.style.display = 'none';
     if (yearFilters) yearFilters.style.display = 'none';
 
 
@@ -1346,6 +1348,23 @@ function filterGallery(category, btn) {
         );
 
     }
+      // OTHER EVENTS
+else if (category === 'other-events') {
+
+    if (otherEventsGrid) otherEventsGrid.style.display = 'block';
+
+    const filters = document.getElementById('otherEventsSubFilters');
+    if (filters) filters.style.display = 'flex';
+
+    filterConfiguredEventSub(
+        'other-events',
+        'otherEventsEventsContainer',
+        'otherEventsSubFilters',
+        'all',
+        null
+    );
+
+}
 
     // ALL OTHER CATEGORIES
     else {
